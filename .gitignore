@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+backend/.venv/
+/data/
+*.db
+node_modules/
+frontend/dist/
+frontend/.vite/
+.env
+.env.local
+*.log
+.musk-board/

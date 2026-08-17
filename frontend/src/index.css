@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(126, 182, 255, 0.08), transparent 50%),
+    radial-gradient(900px 500px at 100% 0%, rgba(226, 177, 92, 0.06), transparent 45%),
+    #0b0c0f;
+  color: #ece8df;
+  font-feature-settings: "ss01", "tnum";
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2f3a transparent;
+}
+
+a {
+  color: inherit;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
