@@ -20,7 +20,6 @@
 | 盘面 | TSLA / SPCX 量价、相对纳指、资金与永续 |
 | 财报 | Tesla 同比表 + 三年重叠图 |
 | 运营 | 交付/产量/FSD/批发/发射同比，Robotaxi 州图，Grok 模型与用户 |
-| 贴文 | 马斯克最近帖、主题、关注数快照 |
 | 标的 | 公开股 + 观察名单 |
 
 ## 本地运行
@@ -44,7 +43,6 @@ make dev
 - 发射：Launch Library 2；限流时回退维基百科 Falcon + Starship
 - 上海批发：乘联会 / CnEVPost
 - Grok：x.ai 官方博客 + SpaceX S-1。没有公司公布的 ARR，页上的年化是 Q1×4 算术
-- 贴文：x.com 未登录主页状态 ID + FixTweet。关注名单接不到
 
 数字分事实 / 叙事 / 猜测。接不到的接口会写明来源，不编造。
 

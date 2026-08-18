@@ -19,7 +19,6 @@ from flows import fetch_ark, fetch_perps, summarize_tape_strip
 from holders import holders_bundle
 from market import fetch_quotes, fetch_tape
 from news import refresh_news, signals as load_signals
-from musk_x import fetch_musk_x
 from ops import fetch_ops
 from research import research_payload
 
@@ -130,11 +129,6 @@ def ops(force: bool = False) -> dict[str, Any]:
     return fetch_ops(force=force)
 
 
-@app.get("/api/x")
-def musk_x(force: bool = False) -> dict[str, Any]:
-    return fetch_musk_x(force=force)
-
-
 @app.get("/api/digest")
 def digest(force: bool = False) -> dict[str, Any]:
     q = fetch_quotes(force=force)
@@ -163,7 +157,6 @@ def refresh() -> dict[str, Any]:
     perps = fetch_perps(force=True)
     holders = holders_bundle(force=True)
     ops = fetch_ops(force=True)
-    xfeed = fetch_musk_x(force=True)
     return {
         "quotes": q.get("as_of"),
         "news": news,
@@ -180,5 +173,4 @@ def refresh() -> dict[str, Any]:
             "launches": bool((ops.get("launches") or {}).get("ok")),
             "starlink": bool((ops.get("starlink") or {}).get("ok")),
         },
-        "x": {"ok": bool(xfeed.get("ok")), "posts": (xfeed.get("stats") or {}).get("n")},
     }

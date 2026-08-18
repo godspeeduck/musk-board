@@ -45,7 +45,7 @@ export function SignalsPage() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-lg">信号流</h1>
-            <p className="text-[12px] text-mist">媒体标题给中文对照。马斯克本人的帖和回复在「贴文」页。</p>
+            <p className="text-[12px] text-mist">标题给中文对照，原文保留便于核对。账号入口只作手工打开，看板不再自动抓 X。</p>
           </div>
           <div className="flex flex-wrap gap-1">
             {CATS.map((c) => (

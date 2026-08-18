@@ -11,7 +11,6 @@ const NAV = [
   { to: "/tape", label: "盘面" },
   { to: "/research", label: "财报" },
   { to: "/ops", label: "运营" },
-  { to: "/x", label: "贴文" },
   { to: "/universe", label: "标的" },
 ];
 

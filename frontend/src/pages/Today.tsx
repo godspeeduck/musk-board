@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, type Digest, type MuskX, type Ops } from "../lib/api";
+import { api, type Digest, type Ops } from "../lib/api";
 import { KindBadge } from "../components/KindBadge";
 import { PriceBlock } from "../components/Price";
 import { fmtPct, tone } from "../lib/format";
@@ -8,20 +8,14 @@ import { fmtPct, tone } from "../lib/format";
 export function TodayPage() {
   const [data, setData] = useState<Digest | null>(null);
   const [ops, setOps] = useState<Ops | null>(null);
-  const [xfeed, setXfeed] = useState<MuskX | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   async function load(force = false) {
     try {
       setErr(null);
-      const [d, o, x] = await Promise.all([
-        api.digest(force),
-        api.ops(force).catch(() => null),
-        api.muskX(force).catch(() => null),
-      ]);
+      const [d, o] = await Promise.all([api.digest(force), api.ops(force).catch(() => null)]);
       setData(d);
       setOps(o);
-      setXfeed(x);
     } catch (e) {
       setErr(e instanceof Error ? e.message : "加载失败");
     }
@@ -117,32 +111,6 @@ export function TodayPage() {
               </div>
             </div>
           )}
-        </section>
-      )}
-
-      {xfeed && xfeed.posts.length > 0 && (
-        <section className="rounded-2xl bg-ink-800 p-5 shadow-panel">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-[15px]">他刚在 X 上说</h2>
-            <Link to="/x" className="text-[12px] text-mist hover:text-paper">
-              贴文页
-            </Link>
-          </div>
-          <ul className="space-y-2 text-[13px]">
-            {xfeed.posts
-              .filter((p) => p.relevant)
-              .slice(0, 3)
-              .map((p) => (
-                <li key={p.id} className="border-b border-white/5 pb-2 last:border-0">
-                  <a href={p.url} target="_blank" rel="noreferrer" className="hover:text-fact">
-                    {p.text_zh || p.text}
-                  </a>
-                  <div className="mt-0.5 text-[11px] text-mist">
-                    {p.created_at.replace("T", " ").slice(5, 16)} · {(p.themes || []).join(" / ") || p.kind}
-                  </div>
-                </li>
-              ))}
-          </ul>
         </section>
       )}
 

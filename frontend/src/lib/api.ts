@@ -425,56 +425,6 @@ export type Ops = {
   }[];
 };
 
-export type MuskXPost = {
-  id: string;
-  created_at: string;
-  kind: string;
-  text: string;
-  text_zh?: string;
-  url: string;
-  likes?: number | null;
-  views?: number | null;
-  replies?: number | null;
-  reposts?: number | null;
-  quote_handle?: string | null;
-  quote_text?: string | null;
-  quote_text_zh?: string | null;
-  themes: string[];
-  mentions: string[];
-  relevant: boolean;
-  promise: boolean;
-};
-
-export type MuskX = {
-  as_of: string;
-  ok: boolean;
-  note: string;
-  source: string;
-  advice: string[];
-  errors?: string[];
-  profile: {
-    ok: boolean;
-    handle?: string;
-    name?: string;
-    bio?: string;
-    followers?: number | null;
-    following?: number | null;
-    likes?: number | null;
-    url?: string;
-    source?: string;
-    error?: string;
-  };
-  following_delta?: number | null;
-  following_history: { taken_at: string; followers?: number | null; following?: number | null; following_delta?: number | null }[];
-  last_follow_change?: { taken_at: string; following?: number | null; following_delta?: number | null } | null;
-  posts: MuskXPost[];
-  themes: { id: string; label: string; count: number; invest: boolean }[];
-  cadence: { date: string; count: number }[];
-  mentions: { handle: string; count: number; url: string }[];
-  stats: { n: number; relevant: number; promises: number; originals: number; quotes: number; replies: number; acks: number };
-  watch: { name: string; url: string; why: string }[];
-};
-
 export type Research = {
   as_of: string;
   disclaimer: string;
@@ -537,7 +487,6 @@ export const api = {
   flows: () => get<Flows>("/api/flows"),
   research: () => get<Research>("/api/research"),
   ops: (force = false) => get<Ops>(`/api/ops${force ? "?force=true" : ""}`),
-  muskX: (force = false) => get<MuskX>(`/api/x${force ? "?force=true" : ""}`),
   refresh: () =>
     fetch("/api/refresh", { method: "POST" }).then((r) => {
       if (!r.ok) throw new Error("刷新失败");
